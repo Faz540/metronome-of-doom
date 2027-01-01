@@ -1,6 +1,10 @@
 # Metronome of Doom
 
+### [Click here to open 'Metronome of Doom' in your browser](https://faz540.github.io/metronome-of-doom/)
+
 ![screenshot of metronome](./img/screenshot.png)
+
+### [Click here to open 'Metronome of Doom' in your browser](https://faz540.github.io/metronome-of-doom/)
 
 A browser-based practice tool for guitarists, with a customizable metronome and a sustained pitch or chord drone. It is a static page with no dependencies.
 
