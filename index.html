@@ -352,17 +352,47 @@
       margin: 12px 0 0
     }
 
-    .pulse {
-      width: 13px;
-      height: 13px;
+    .panel-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      padding: 0;
       border-radius: 50%;
-      background: #263b59;
-      box-shadow: 0 0 0 5px rgba(38, 59, 89, .18)
+      border-color: rgba(50, 234, 255, .35);
+      background: rgba(8, 14, 32, .8)
     }
 
-    .pulse.on {
-      background: var(--pink);
-      box-shadow: 0 0 18px var(--pink), 0 0 0 5px rgba(255, 63, 189, .13)
+    .panel-toggle::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--cyan);
+      border-bottom: 2px solid var(--cyan);
+      transform: rotate(45deg);
+      filter: drop-shadow(0 0 3px rgba(50, 234, 255, .7))
+    }
+
+    .panel-toggle[aria-expanded="false"]::after {
+      border: 0;
+      border-top: 2px solid var(--cyan);
+      border-right: 2px solid var(--cyan);
+      transform: rotate(45deg)
+    }
+
+    .panel-toggle:hover {
+      transform: none
+    }
+
+    .panel-toggle[aria-expanded="false"] {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(50, 234, 255, .28)
+    }
+
+    .panel-readout {
+      align-items: center
     }
 
     .subgrid {
@@ -547,8 +577,118 @@
         flex-direction: column
       }
 
+      .panel-readout {
+        align-items: center;
+        flex-direction: row
+      }
+
       .bpm-line input {
         max-width: 145px
+      }
+    }
+
+    @media(min-width:900px) and (max-height:1350px) {
+      body {
+        padding: 14px 22px
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 2.65rem)
+      }
+
+      main>h1:before {
+        margin-bottom: 7px
+      }
+
+      .visual-options {
+        margin: -10px 0 9px
+      }
+
+      .panel {
+        padding: 17px;
+        margin: 10px 0
+      }
+
+      .top {
+        gap: 16px
+      }
+
+      .field label {
+        margin-bottom: 6px
+      }
+
+      input[type=number],
+      select {
+        padding: 9px 11px
+      }
+
+      .bpm-line input {
+        font-size: 1.75rem
+      }
+
+      input[type=range] {
+        margin-top: 10px
+      }
+
+      .controls {
+        gap: 8px;
+        margin-top: 14px
+      }
+
+      button {
+        padding: 9px 14px
+      }
+
+      button.primary {
+        min-width: 116px
+      }
+
+      .beats {
+        gap: 10px;
+        margin-top: 14px
+      }
+
+      .beat {
+        width: 46px;
+        height: 46px
+      }
+
+      .hint {
+        margin-top: 8px
+      }
+
+      .subgrid {
+        gap: 12px
+      }
+
+      .check {
+        margin-top: 9px
+      }
+
+      .trainer {
+        margin-top: 12px;
+        padding-top: 10px
+      }
+
+      .trainer summary {
+        padding: 9px 12px
+      }
+
+      .trainer[open] summary {
+        margin-bottom: 10px
+      }
+
+      .trainer .check {
+        margin-top: 0;
+        margin-bottom: 9px
+      }
+
+      .trainer-progress {
+        margin-top: 10px
+      }
+
+      footer {
+        margin: 14px 0 4px
       }
     }
   </style>
@@ -560,6 +700,9 @@
     <div class="visual-options"><label class="visual-toggle"><input type="checkbox" id="animateGrid" checked> Animate
         grid</label></div>
     <section class="panel">
+      <div class="readout panel-readout"><strong>Metronome</strong><button class="panel-toggle" type="button"
+          aria-label="Collapse Metronome" aria-expanded="true" aria-controls="metronomePanelContent"></button></div>
+      <div id="metronomePanelContent">
       <div class="top">
         <div class="field"><label for="bpm">Tempo</label>
           <div class="bpm-line"><input id="bpm" type="number" min="20" max="300" value="120"><span
@@ -602,14 +745,24 @@
         <p class="hint" id="trainerStatus" aria-live="polite">Enable the trainer to increase tempo every set number of
           bars.</p>
       </details>
+      </div>
     </section>
     <section class="panel">
-      <div class="readout"><strong>Bar accents</strong><span class="unit" id="barLabel">4 beats per bar</span></div>
-      <div class="beats" id="beats"></div>
-      <p class="hint">Tap a beat to toggle its accent. Beat 1 starts accented by default.</p>
+      <div class="readout panel-readout"><strong>Bar accents</strong><span class="unit" id="barLabel">4 beats per bar</span>
+        <button class="panel-toggle" type="button" aria-label="Collapse Bar accents" aria-expanded="true"
+          aria-controls="accentsPanelContent"></button>
+      </div>
+      <div id="accentsPanelContent">
+        <div class="beats" id="beats"></div>
+        <p class="hint">Tap a beat to toggle its accent. Beat 1 starts accented by default.</p>
+      </div>
     </section>
     <section class="panel">
-      <div class="readout"><strong>Subdivision</strong><span class="pulse" id="pulse"></span></div>
+      <div class="readout panel-readout"><strong>Subdivision</strong>
+        <button class="panel-toggle" type="button" aria-label="Collapse Subdivision" aria-expanded="true"
+          aria-controls="subdivisionPanelContent"></button>
+      </div>
+      <div id="subdivisionPanelContent">
       <div class="subgrid" style="margin-top:15px">
         <div class="field"><label for="subdivision">Notes per beat</label><select id="subdivision">
             <option value="1" selected>Quarter / straight beat (1)</option>
@@ -635,64 +788,69 @@
       </div>
       <p class="hint">The BPM refers to the note value in the time signature (e.g. in 6/8, one beat is an eighth note).
         Subdivision values are played evenly within each beat.</p>
+      </div>
     </section>
 
     <section class="panel">
-      <div class="readout"><strong>Drone notes / chords</strong><span class="unit">Sustained pitch reference</span>
+      <div class="readout panel-readout"><strong>Drone notes / chords</strong><button class="panel-toggle"
+          id="dronePanelToggle" type="button" aria-label="Collapse Drone notes / chords" aria-expanded="true"
+          aria-controls="dronePanelContent"></button>
       </div>
-      <div class="subgrid" style="margin-top:15px">
-        <div class="field"><label for="droneRoot">Root note</label><select id="droneRoot">
-            <option>C</option>
-            <option>C♯ / D♭</option>
-            <option>D</option>
-            <option>D♯ / E♭</option>
-            <option>E</option>
-            <option>F</option>
-            <option>F♯ / G♭</option>
-            <option>G</option>
-            <option>G♯ / A♭</option>
-            <option>A</option>
-            <option>A♯ / B♭</option>
-            <option>B</option>
-          </select></div>
-        <div class="field"><label for="droneOctave">Octave</label><select id="droneOctave">
-            <option value="2">2 (low)</option>
-            <option value="3" selected>3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-          </select></div>
-        <div class="field"><label for="droneVoicing">Drone voicing</label><select id="droneVoicing">
-            <option value="0">Root note</option>
-            <option value="7">Root + fifth</option>
-            <option value="12">Root + octave</option>
-            <option value="19">Root + fifth + octave</option>
-            <option value="maj">Major triad</option>
-            <option value="min">Minor triad</option>
-            <option value="sus2">Suspended 2nd</option>
-            <option value="sus4">Suspended 4th</option>
-            <option value="dim">Diminished triad</option>
-            <option value="aug">Augmented triad</option>
-            <option value="maj7">Major 7th</option>
-            <option value="min7">Minor 7th</option>
-            <option value="dom7">Dominant 7th</option>
-          </select></div>
-        <div class="field"><label for="droneTone">Drone sound</label><select id="droneTone">
-            <option value="sine">Pure sine</option>
-            <option value="triangle">Soft triangle</option>
-            <option value="sawtooth">Rich sawtooth</option>
-            <option value="strings">String ensemble</option>
-            <option value="organ">Organ</option>
-            <option value="taurus">Taurus-style synth bass</option>
-            <option value="pad">Warm synth pad</option>
-          </select></div>
-      </div>
+      <div id="dronePanelContent">
+        <div class="subgrid" style="margin-top:15px">
+          <div class="field"><label for="droneRoot">Root note</label><select id="droneRoot">
+              <option>C</option>
+              <option>C♯ / D♭</option>
+              <option>D</option>
+              <option>D♯ / E♭</option>
+              <option>E</option>
+              <option>F</option>
+              <option>F♯ / G♭</option>
+              <option>G</option>
+              <option>G♯ / A♭</option>
+              <option>A</option>
+              <option>A♯ / B♭</option>
+              <option>B</option>
+            </select></div>
+          <div class="field"><label for="droneOctave">Octave</label><select id="droneOctave">
+              <option value="2">2 (low)</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select></div>
+          <div class="field"><label for="droneVoicing">Drone voicing</label><select id="droneVoicing">
+              <option value="0">Root note</option>
+              <option value="7">Root + fifth</option>
+              <option value="12">Root + octave</option>
+              <option value="19">Root + fifth + octave</option>
+              <option value="maj">Major triad</option>
+              <option value="min">Minor triad</option>
+              <option value="sus2">Suspended 2nd</option>
+              <option value="sus4">Suspended 4th</option>
+              <option value="dim">Diminished triad</option>
+              <option value="aug">Augmented triad</option>
+              <option value="maj7">Major 7th</option>
+              <option value="min7">Minor 7th</option>
+              <option value="dom7">Dominant 7th</option>
+            </select></div>
+          <div class="field"><label for="droneTone">Drone sound</label><select id="droneTone">
+              <option value="sine">Pure sine</option>
+              <option value="triangle">Soft triangle</option>
+              <option value="sawtooth">Rich sawtooth</option>
+              <option value="strings">String ensemble</option>
+              <option value="organ">Organ</option>
+              <option value="taurus">Taurus-style synth bass</option>
+              <option value="pad">Warm synth pad</option>
+            </select></div>
+        </div>
 
-      <div class="field" style="margin-top:14px"><label for="droneVolume">Drone volume</label><input id="droneVolume"
-          type="range" min="0" max="35" value="12"></div>
-      <div class="controls"><button class="primary" id="droneToggle">Start drone</button><button id="droneOff">Turn
-          drone off</button></div>
-      <p class="hint">The drone runs independently of the metronome, so you can sustain a tonal centre while practising
-        scales and modes. Change the root or voicing while it plays.</p>
+        <div class="field" style="margin-top:14px"><label for="droneVolume">Drone volume</label><input id="droneVolume"
+            type="range" min="0" max="35" value="12"></div>
+        <div class="controls"><button class="primary" id="droneToggle">Start drone</button><button id="droneOff">Turn
+            drone off</button></div>
+        <p class="hint">The drone runs independently of the metronome, so you can sustain a tonal centre while practising
+          scales and modes. Change the root or voicing while it plays.</p>
+      </div>
     </section>
   </main>
   <script>
@@ -732,7 +890,16 @@
       if (type === 'rim') { osc.frequency.exponentialRampToValueAtTime(Math.max(100, freq * .48), at + .025) }
       gain.gain.setValueAtTime(0.0001, at); gain.gain.exponentialRampToValueAtTime(strong ? .42 : isBeatStart ? .22 : .12, at + .003); gain.gain.exponentialRampToValueAtTime(.0001, at + .045);
       osc.connect(gain); gain.connect(audio.destination); osc.start(at); osc.stop(at + .055);
-      if ($('visual').checked) { const delay = Math.max(0, (at - audio.currentTime) * 1000); setTimeout(() => { if (!running) return; $('pulse').classList.add('on'); setTimeout(() => $('pulse').classList.remove('on'), 75) }, delay) }
+      if ($('visual').checked) {
+        const delay = Math.max(0, (at - audio.currentTime) * 1000);
+        setTimeout(() => {
+          if (!running) return;
+          const beatButton = $('beats').children[beat];
+          if (!beatButton) return;
+          beatButton.classList.add('active');
+          setTimeout(() => beatButton.classList.remove('active'), 75);
+        }, delay);
+      }
     }
     function scheduler() {
       const div = Math.max(1, Number(subdivision.value));
@@ -753,7 +920,14 @@
       }
     }
     function start() { ensureAudio(); running = true; $('start').textContent = 'Stop'; beatIndex = 0; subIndex = 0; trainerBarsCompleted = 0; trainerBarStarted = false; updateTrainerStatus(); nextTime = audio.currentTime + .06; scheduler(); timer = setInterval(scheduler, 20) }
-    function stop() { running = false; clearInterval(timer); timer = null; $('start').textContent = 'Start'; $('pulse').classList.remove('on'); updateTrainerStatus() }
+    function stop() {
+      running = false;
+      clearInterval(timer);
+      timer = null;
+      $('start').textContent = 'Start';
+      document.querySelectorAll('.beat.active').forEach(beat => beat.classList.remove('active'));
+      updateTrainerStatus();
+    }
     function trainerInterval() { return Math.max(1, Math.min(999, Number($('trainerBars').value) || 16)) }
     function updateTrainerStatus() {
       const status = $('trainerStatus');
@@ -855,6 +1029,15 @@
       dronePlaying = true; $('droneToggle').textContent = 'Stop drone';
     }
     $('droneToggle').addEventListener('click', () => dronePlaying ? stopDrone() : startDrone());
+    document.querySelectorAll('.panel-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        const panelTitle = toggle.closest('.panel').querySelector('.panel-readout strong').textContent;
+        $(toggle.getAttribute('aria-controls')).hidden = expanded;
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', `${expanded ? 'Expand' : 'Collapse'} ${panelTitle}`);
+      });
+    });
     $('droneOff').addEventListener('click', stopDrone);
     ['droneRoot', 'droneOctave', 'droneVoicing', 'droneTone'].forEach(id => {
       $(id).addEventListener('change', () => { if (dronePlaying) startDrone() });
