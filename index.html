@@ -17,7 +17,6 @@
       --pink: #ff3fbd;
       --purple: #9b5cff;
       --glow: 0 0 18px rgba(50, 234, 255, .22), inset 0 0 22px rgba(50, 234, 255, .035);
-      transform: scale(0.9);
     }
 
     * {
@@ -353,17 +352,47 @@
       margin: 12px 0 0
     }
 
-    .pulse {
-      width: 13px;
-      height: 13px;
+    .panel-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      padding: 0;
       border-radius: 50%;
-      background: #263b59;
-      box-shadow: 0 0 0 5px rgba(38, 59, 89, .18)
+      border-color: rgba(50, 234, 255, .35);
+      background: rgba(8, 14, 32, .8)
     }
 
-    .pulse.on {
-      background: var(--pink);
-      box-shadow: 0 0 18px var(--pink), 0 0 0 5px rgba(255, 63, 189, .13)
+    .panel-toggle::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--cyan);
+      border-bottom: 2px solid var(--cyan);
+      transform: rotate(45deg);
+      filter: drop-shadow(0 0 3px rgba(50, 234, 255, .7))
+    }
+
+    .panel-toggle[aria-expanded="false"]::after {
+      border: 0;
+      border-top: 2px solid var(--cyan);
+      border-right: 2px solid var(--cyan);
+      transform: rotate(45deg)
+    }
+
+    .panel-toggle:hover {
+      transform: none
+    }
+
+    .panel-toggle[aria-expanded="false"] {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(50, 234, 255, .28)
+    }
+
+    .panel-readout {
+      align-items: center
     }
 
     .subgrid {
@@ -386,6 +415,132 @@
       accent-color: var(--pink);
       width: 17px;
       height: 17px
+    }
+
+    .trainer {
+      margin-top: 16px;
+      border-top: 1px solid rgba(50, 234, 255, .18);
+      padding-top: 12px
+    }
+
+    .trainer summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid rgba(50, 234, 255, .38);
+      border-radius: 8px;
+      background: linear-gradient(110deg, rgba(50, 234, 255, .13), rgba(155, 92, 255, .12));
+      box-shadow: 0 0 14px rgba(50, 234, 255, .1);
+      color: #b7f9ff;
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      list-style: none;
+      transition: border-color .15s, box-shadow .15s, background .15s
+    }
+
+    .trainer summary::-webkit-details-marker {
+      display: none
+    }
+
+    .trainer summary::after {
+      content: "+";
+      color: var(--cyan);
+      font-size: 1.15rem;
+      line-height: 1
+    }
+
+    .trainer[open] summary::after {
+      content: "-"
+    }
+
+    .trainer summary:hover,
+    .trainer summary:focus-visible {
+      border-color: var(--cyan);
+      background: linear-gradient(110deg, rgba(50, 234, 255, .2), rgba(155, 92, 255, .18));
+      box-shadow: 0 0 18px rgba(50, 234, 255, .2);
+      outline: none
+    }
+
+    .trainer-summary-note {
+      margin-left: auto;
+      color: #9eb4d3;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: none
+    }
+
+    .trainer[open] summary {
+      margin-bottom: 14px
+    }
+
+    .trainer .check {
+      margin-top: 0;
+      margin-bottom: 12px
+    }
+
+    .trainer-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .trainer-fields input {
+      max-width: 100%
+    }
+
+    .trainer-progress {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 14px
+    }
+
+    .trainer-progress[hidden] {
+      display: none
+    }
+
+    .trainer-progress progress {
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid #28405f;
+      border-radius: 999px;
+      background: #080e20
+    }
+
+    .trainer-progress progress::-webkit-progress-bar {
+      border-radius: 999px;
+      background: #080e20
+    }
+
+    .trainer-progress progress::-webkit-progress-value {
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 12px rgba(50, 234, 255, .55);
+      transition: width .2s ease
+    }
+
+    .trainer-progress progress::-moz-progress-bar {
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 12px rgba(50, 234, 255, .55)
+    }
+
+    .trainer-progress span {
+      min-width: 62px;
+      color: #b7c9e2;
+      font-size: .75rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap
     }
 
     footer {
@@ -413,13 +568,127 @@
         padding: 19px
       }
 
+      .trainer-summary-note {
+        font-size: .62rem
+      }
+
       .readout {
         align-items: flex-start;
         flex-direction: column
       }
 
+      .panel-readout {
+        align-items: center;
+        flex-direction: row
+      }
+
       .bpm-line input {
         max-width: 145px
+      }
+    }
+
+    @media(min-width:900px) and (max-height:1350px) {
+      body {
+        padding: 14px 22px
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 2.65rem)
+      }
+
+      main>h1:before {
+        margin-bottom: 7px
+      }
+
+      .visual-options {
+        margin: -10px 0 9px
+      }
+
+      .panel {
+        padding: 17px;
+        margin: 10px 0
+      }
+
+      .top {
+        gap: 16px
+      }
+
+      .field label {
+        margin-bottom: 6px
+      }
+
+      input[type=number],
+      select {
+        padding: 9px 11px
+      }
+
+      .bpm-line input {
+        font-size: 1.75rem
+      }
+
+      input[type=range] {
+        margin-top: 10px
+      }
+
+      .controls {
+        gap: 8px;
+        margin-top: 14px
+      }
+
+      button {
+        padding: 9px 14px
+      }
+
+      button.primary {
+        min-width: 116px
+      }
+
+      .beats {
+        gap: 10px;
+        margin-top: 14px
+      }
+
+      .beat {
+        width: 46px;
+        height: 46px
+      }
+
+      .hint {
+        margin-top: 8px
+      }
+
+      .subgrid {
+        gap: 12px
+      }
+
+      .check {
+        margin-top: 9px
+      }
+
+      .trainer {
+        margin-top: 12px;
+        padding-top: 10px
+      }
+
+      .trainer summary {
+        padding: 9px 12px
+      }
+
+      .trainer[open] summary {
+        margin-bottom: 10px
+      }
+
+      .trainer .check {
+        margin-top: 0;
+        margin-bottom: 9px
+      }
+
+      .trainer-progress {
+        margin-top: 10px
+      }
+
+      footer {
+        margin: 14px 0 4px
       }
     }
   </style>
@@ -431,6 +700,9 @@
     <div class="visual-options"><label class="visual-toggle"><input type="checkbox" id="animateGrid" checked> Animate
         grid</label></div>
     <section class="panel">
+      <div class="readout panel-readout"><strong>Metronome</strong><button class="panel-toggle" type="button"
+          aria-label="Collapse Metronome" aria-expanded="true" aria-controls="metronomePanelContent"></button></div>
+      <div id="metronomePanelContent">
       <div class="top">
         <div class="field"><label for="bpm">Tempo</label>
           <div class="bpm-line"><input id="bpm" type="number" min="20" max="300" value="120"><span
@@ -449,14 +721,48 @@
       </div>
       <div class="controls"><button class="primary" id="start">Start</button><button id="tap">Tap tempo</button><button
           id="reset">Reset accents</button></div>
+      <details class="trainer">
+        <summary><span>Speed trainer</span><span class="trainer-summary-note">Gradual tempo
+            increases</span></summary>
+        <label class="check"><input type="checkbox" id="trainerEnabled"> Increase tempo automatically</label>
+        <div class="trainer-fields">
+          <div class="field"><label for="trainerIncrement">Increase by</label>
+            <div class="bpm-line"><input id="trainerIncrement" type="number" min="1" max="20" value="2" disabled>
+              <span class="unit">BPM</span>
+            </div>
+          </div>
+          <div class="field"><label for="trainerBars">Every</label>
+            <div class="bpm-line"><input id="trainerBars" type="number" min="1" max="999" value="16" disabled>
+              <span class="unit">bars</span>
+            </div>
+          </div>
+        </div>
+        <div class="trainer-progress" id="trainerProgressWrap" hidden>
+          <progress id="trainerProgress" max="16" value="0"
+            aria-label="Bars completed toward next tempo increase"></progress>
+          <span id="trainerProgressLabel">0 / 16 bars</span>
+        </div>
+        <p class="hint" id="trainerStatus" aria-live="polite">Enable the trainer to increase tempo every set number of
+          bars.</p>
+      </details>
+      </div>
     </section>
     <section class="panel">
-      <div class="readout"><strong>Bar accents</strong><span class="unit" id="barLabel">4 beats per bar</span></div>
-      <div class="beats" id="beats"></div>
-      <p class="hint">Tap a beat to toggle its accent. Beat 1 starts accented by default.</p>
+      <div class="readout panel-readout"><strong>Bar accents</strong><span class="unit" id="barLabel">4 beats per bar</span>
+        <button class="panel-toggle" type="button" aria-label="Collapse Bar accents" aria-expanded="true"
+          aria-controls="accentsPanelContent"></button>
+      </div>
+      <div id="accentsPanelContent">
+        <div class="beats" id="beats"></div>
+        <p class="hint">Tap a beat to toggle its accent. Beat 1 starts accented by default.</p>
+      </div>
     </section>
     <section class="panel">
-      <div class="readout"><strong>Subdivision</strong><span class="pulse" id="pulse"></span></div>
+      <div class="readout panel-readout"><strong>Subdivision</strong>
+        <button class="panel-toggle" type="button" aria-label="Collapse Subdivision" aria-expanded="true"
+          aria-controls="subdivisionPanelContent"></button>
+      </div>
+      <div id="subdivisionPanelContent">
       <div class="subgrid" style="margin-top:15px">
         <div class="field"><label for="subdivision">Notes per beat</label><select id="subdivision">
             <option value="1" selected>Quarter / straight beat (1)</option>
@@ -482,70 +788,75 @@
       </div>
       <p class="hint">The BPM refers to the note value in the time signature (e.g. in 6/8, one beat is an eighth note).
         Subdivision values are played evenly within each beat.</p>
+      </div>
     </section>
 
     <section class="panel">
-      <div class="readout"><strong>Drone notes / chords</strong><span class="unit">Sustained pitch reference</span>
+      <div class="readout panel-readout"><strong>Drone notes / chords</strong><button class="panel-toggle"
+          id="dronePanelToggle" type="button" aria-label="Collapse Drone notes / chords" aria-expanded="true"
+          aria-controls="dronePanelContent"></button>
       </div>
-      <div class="subgrid" style="margin-top:15px">
-        <div class="field"><label for="droneRoot">Root note</label><select id="droneRoot">
-            <option>C</option>
-            <option>C♯ / D♭</option>
-            <option>D</option>
-            <option>D♯ / E♭</option>
-            <option>E</option>
-            <option>F</option>
-            <option>F♯ / G♭</option>
-            <option>G</option>
-            <option>G♯ / A♭</option>
-            <option>A</option>
-            <option>A♯ / B♭</option>
-            <option>B</option>
-          </select></div>
-        <div class="field"><label for="droneOctave">Octave</label><select id="droneOctave">
-            <option value="2">2 (low)</option>
-            <option value="3" selected>3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-          </select></div>
-        <div class="field"><label for="droneVoicing">Drone voicing</label><select id="droneVoicing">
-            <option value="0">Root note</option>
-            <option value="7">Root + fifth</option>
-            <option value="12">Root + octave</option>
-            <option value="19">Root + fifth + octave</option>
-            <option value="maj">Major triad</option>
-            <option value="min">Minor triad</option>
-            <option value="sus2">Suspended 2nd</option>
-            <option value="sus4">Suspended 4th</option>
-            <option value="dim">Diminished triad</option>
-            <option value="aug">Augmented triad</option>
-            <option value="maj7">Major 7th</option>
-            <option value="min7">Minor 7th</option>
-            <option value="dom7">Dominant 7th</option>
-          </select></div>
-        <div class="field"><label for="droneTone">Drone sound</label><select id="droneTone">
-            <option value="sine">Pure sine</option>
-            <option value="triangle">Soft triangle</option>
-            <option value="sawtooth">Rich sawtooth</option>
-            <option value="strings">String ensemble</option>
-            <option value="organ">Organ</option>
-            <option value="taurus">Taurus-style synth bass</option>
-            <option value="pad">Warm synth pad</option>
-          </select></div>
-      </div>
+      <div id="dronePanelContent">
+        <div class="subgrid" style="margin-top:15px">
+          <div class="field"><label for="droneRoot">Root note</label><select id="droneRoot">
+              <option>C</option>
+              <option>C♯ / D♭</option>
+              <option>D</option>
+              <option>D♯ / E♭</option>
+              <option>E</option>
+              <option>F</option>
+              <option>F♯ / G♭</option>
+              <option>G</option>
+              <option>G♯ / A♭</option>
+              <option>A</option>
+              <option>A♯ / B♭</option>
+              <option>B</option>
+            </select></div>
+          <div class="field"><label for="droneOctave">Octave</label><select id="droneOctave">
+              <option value="2">2 (low)</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select></div>
+          <div class="field"><label for="droneVoicing">Drone voicing</label><select id="droneVoicing">
+              <option value="0">Root note</option>
+              <option value="7">Root + fifth</option>
+              <option value="12">Root + octave</option>
+              <option value="19">Root + fifth + octave</option>
+              <option value="maj">Major triad</option>
+              <option value="min">Minor triad</option>
+              <option value="sus2">Suspended 2nd</option>
+              <option value="sus4">Suspended 4th</option>
+              <option value="dim">Diminished triad</option>
+              <option value="aug">Augmented triad</option>
+              <option value="maj7">Major 7th</option>
+              <option value="min7">Minor 7th</option>
+              <option value="dom7">Dominant 7th</option>
+            </select></div>
+          <div class="field"><label for="droneTone">Drone sound</label><select id="droneTone">
+              <option value="sine">Pure sine</option>
+              <option value="triangle">Soft triangle</option>
+              <option value="sawtooth">Rich sawtooth</option>
+              <option value="strings">String ensemble</option>
+              <option value="organ">Organ</option>
+              <option value="taurus">Taurus-style synth bass</option>
+              <option value="pad">Warm synth pad</option>
+            </select></div>
+        </div>
 
-      <div class="field" style="margin-top:14px"><label for="droneVolume">Drone volume</label><input id="droneVolume"
-          type="range" min="0" max="35" value="12"></div>
-      <div class="controls"><button class="primary" id="droneToggle">Start drone</button><button id="droneOff">Turn
-          drone off</button></div>
-      <p class="hint">The drone runs independently of the metronome, so you can sustain a tonal centre while practising
-        scales and modes. Change the root or voicing while it plays.</p>
+        <div class="field" style="margin-top:14px"><label for="droneVolume">Drone volume</label><input id="droneVolume"
+            type="range" min="0" max="35" value="12"></div>
+        <div class="controls"><button class="primary" id="droneToggle">Start drone</button><button id="droneOff">Turn
+            drone off</button></div>
+        <p class="hint">The drone runs independently of the metronome, so you can sustain a tonal centre while practising
+          scales and modes. Change the root or voicing while it plays.</p>
+      </div>
     </section>
-    <footer>Runs locally in your browser. No installation or internet connection required.</footer>
   </main>
   <script>
     const $ = id => document.getElementById(id);
     let audio, running = false, timer = null, nextTime = 0, beatIndex = 0, subIndex = 0, tapTimes = [];
+    let trainerBarsCompleted = 0, trainerBarStarted = false;
     let accents = [true, false, false, false];
     let droneNodes = [], dronePlaying = false;
     const bpm = $('bpm'), tempo = $('tempo'), numerator = $('numerator'), denominator = $('denominator'), subdivision = $('subdivision');
@@ -579,23 +890,74 @@
       if (type === 'rim') { osc.frequency.exponentialRampToValueAtTime(Math.max(100, freq * .48), at + .025) }
       gain.gain.setValueAtTime(0.0001, at); gain.gain.exponentialRampToValueAtTime(strong ? .42 : isBeatStart ? .22 : .12, at + .003); gain.gain.exponentialRampToValueAtTime(.0001, at + .045);
       osc.connect(gain); gain.connect(audio.destination); osc.start(at); osc.stop(at + .055);
-      if ($('visual').checked) { const delay = Math.max(0, (at - audio.currentTime) * 1000); setTimeout(() => { if (!running) return; $('pulse').classList.add('on'); setTimeout(() => $('pulse').classList.remove('on'), 75) }, delay) }
+      if ($('visual').checked) {
+        const delay = Math.max(0, (at - audio.currentTime) * 1000);
+        setTimeout(() => {
+          if (!running) return;
+          const beatButton = $('beats').children[beat];
+          if (!beatButton) return;
+          beatButton.classList.add('active');
+          setTimeout(() => beatButton.classList.remove('active'), 75);
+        }, delay);
+      }
     }
     function scheduler() {
-      const beatDur = beatSeconds(), div = Math.max(1, Number(subdivision.value)), step = beatDur / div;
+      const div = Math.max(1, Number(subdivision.value));
       if (nextTime < audio.currentTime - .12) {
         beatIndex = 0;
         subIndex = 0;
+        trainerBarStarted = false;
         nextTime = audio.currentTime + .06;
       }
       while (nextTime < audio.currentTime + .12) {
+        if (beatIndex === 0 && subIndex === 0) {
+          if (trainerBarStarted) completeTrainerBar();
+          trainerBarStarted = true;
+        }
         click(nextTime, beatIndex, subIndex);
-        nextTime += step; subIndex++;
+        nextTime += beatSeconds() / div; subIndex++;
         if (subIndex >= div) { subIndex = 0; beatIndex = (beatIndex + 1) % beatCount() }
       }
     }
-    function start() { ensureAudio(); running = true; $('start').textContent = 'Stop'; beatIndex = 0; subIndex = 0; nextTime = audio.currentTime + .06; scheduler(); timer = setInterval(scheduler, 20) }
-    function stop() { running = false; clearInterval(timer); timer = null; $('start').textContent = 'Start'; $('pulse').classList.remove('on') }
+    function start() { ensureAudio(); running = true; $('start').textContent = 'Stop'; beatIndex = 0; subIndex = 0; trainerBarsCompleted = 0; trainerBarStarted = false; updateTrainerStatus(); nextTime = audio.currentTime + .06; scheduler(); timer = setInterval(scheduler, 20) }
+    function stop() {
+      running = false;
+      clearInterval(timer);
+      timer = null;
+      $('start').textContent = 'Start';
+      document.querySelectorAll('.beat.active').forEach(beat => beat.classList.remove('active'));
+      updateTrainerStatus();
+    }
+    function trainerInterval() { return Math.max(1, Math.min(999, Number($('trainerBars').value) || 16)) }
+    function updateTrainerStatus() {
+      const status = $('trainerStatus');
+      const interval = trainerInterval();
+      const progressWrap = $('trainerProgressWrap');
+      $('trainerProgress').max = interval;
+      $('trainerProgress').value = trainerBarsCompleted;
+      $('trainerProgressLabel').textContent = `${trainerBarsCompleted} / ${interval} bars`;
+      if (!$('trainerEnabled').checked) {
+        progressWrap.hidden = true;
+        status.textContent = 'Enable the trainer to increase tempo every set number of bars.';
+      } else if (Number(bpm.value) >= 300) {
+        progressWrap.hidden = true;
+        status.textContent = 'Maximum tempo reached (300 BPM).';
+      } else {
+        progressWrap.hidden = false;
+        status.textContent = `${running ? 'Trainer active' : 'Ready'}: tempo increases by ${$('trainerIncrement').value} BPM every ${interval} bars.`;
+      }
+    }
+    function completeTrainerBar() {
+      if (!$('trainerEnabled').checked) return;
+      trainerBarsCompleted++;
+      if (trainerBarsCompleted >= trainerInterval()) {
+        const increment = Math.max(1, Math.min(20, Number($('trainerIncrement').value) || 2));
+        bpm.value = Math.min(300, (Number(bpm.value) || 120) + increment);
+        syncTempo();
+        trainerBarsCompleted = 0;
+      }
+      updateTrainerStatus();
+    }
 
     const pitchClasses = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     function droneMidi() {
@@ -667,6 +1029,15 @@
       dronePlaying = true; $('droneToggle').textContent = 'Stop drone';
     }
     $('droneToggle').addEventListener('click', () => dronePlaying ? stopDrone() : startDrone());
+    document.querySelectorAll('.panel-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        const panelTitle = toggle.closest('.panel').querySelector('.panel-readout strong').textContent;
+        $(toggle.getAttribute('aria-controls')).hidden = expanded;
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', `${expanded ? 'Expand' : 'Collapse'} ${panelTitle}`);
+      });
+    });
     $('droneOff').addEventListener('click', stopDrone);
     ['droneRoot', 'droneOctave', 'droneVoicing', 'droneTone'].forEach(id => {
       $(id).addEventListener('change', () => { if (dronePlaying) startDrone() });
@@ -689,12 +1060,30 @@
       running ? stop() : start();
     });
     function syncTempo() { let v = Math.max(20, Math.min(300, Number(bpm.value) || 120)); bpm.value = v; tempo.value = v }
-    bpm.addEventListener('change', () => { syncTempo() });
-    tempo.addEventListener('input', () => { bpm.value = tempo.value });
+    bpm.addEventListener('change', () => { syncTempo(); updateTrainerStatus() });
+    tempo.addEventListener('input', () => { bpm.value = tempo.value; updateTrainerStatus() });
+    $('trainerEnabled').addEventListener('change', () => {
+      $('trainerIncrement').disabled = !$('trainerEnabled').checked;
+      $('trainerBars').disabled = !$('trainerEnabled').checked;
+      trainerBarsCompleted = 0;
+      trainerBarStarted = false;
+      updateTrainerStatus();
+    });
+    ['trainerIncrement', 'trainerBars'].forEach(id => {
+      $(id).addEventListener('change', () => {
+        const input = $(id);
+        const fallback = id === 'trainerBars' ? 16 : 2;
+        const max = id === 'trainerBars' ? 999 : 20;
+        input.value = Math.max(1, Math.min(max, Number(input.value) || fallback));
+        trainerBarsCompleted = 0;
+        trainerBarStarted = false;
+        updateTrainerStatus();
+      });
+    });
     numerator.addEventListener('change', () => { numerator.value = beatCount(); buildBeats(); beatIndex %= beatCount() });
     subdivision.addEventListener('change', () => { subIndex = 0 });
     $('reset').addEventListener('click', () => { accents = Array.from({ length: beatCount() }, (_, i) => i === 0); buildBeats() });
-    $('tap').addEventListener('click', () => { const now = performance.now(); tapTimes.push(now); if (tapTimes.length > 5) tapTimes.shift(); if (tapTimes.length >= 2) { const intervals = tapTimes.slice(1).map((t, i) => t - tapTimes[i]); const avg = intervals.reduce((a, b) => a + b, 0) / intervals.length; bpm.value = Math.max(20, Math.min(300, Math.round(60000 / avg))); syncTempo() } });
+    $('tap').addEventListener('click', () => { const now = performance.now(); tapTimes.push(now); if (tapTimes.length > 5) tapTimes.shift(); if (tapTimes.length >= 2) { const intervals = tapTimes.slice(1).map((t, i) => t - tapTimes[i]); const avg = intervals.reduce((a, b) => a + b, 0) / intervals.length; bpm.value = Math.max(20, Math.min(300, Math.round(60000 / avg))); syncTempo(); updateTrainerStatus() } });
     buildBeats();
     $('animateGrid').addEventListener('change', event => { document.body.classList.toggle('grid-animated', event.target.checked) });
   </script>
