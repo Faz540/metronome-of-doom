@@ -846,8 +846,7 @@
 
         <div class="field" style="margin-top:14px"><label for="droneVolume">Drone volume</label><input id="droneVolume"
             type="range" min="0" max="35" value="12"></div>
-        <div class="controls"><button class="primary" id="droneToggle">Start drone</button><button id="droneOff">Turn
-            drone off</button></div>
+        <div class="controls"><button class="primary" id="droneToggle">Start drone</button></div>
         <p class="hint">The drone runs independently of the metronome, so you can sustain a tonal centre while practising
           scales and modes. Change the root or voicing while it plays.</p>
       </div>
@@ -1038,7 +1037,6 @@
         toggle.setAttribute('aria-label', `${expanded ? 'Expand' : 'Collapse'} ${panelTitle}`);
       });
     });
-    $('droneOff').addEventListener('click', stopDrone);
     ['droneRoot', 'droneOctave', 'droneVoicing', 'droneTone'].forEach(id => {
       $(id).addEventListener('change', () => { if (dronePlaying) startDrone() });
     });
