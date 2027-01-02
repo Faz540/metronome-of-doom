@@ -17,7 +17,6 @@
       --pink: #ff3fbd;
       --purple: #9b5cff;
       --glow: 0 0 18px rgba(50, 234, 255, .22), inset 0 0 22px rgba(50, 234, 255, .035);
-      transform: scale(0.9);
     }
 
     * {
@@ -388,6 +387,132 @@
       height: 17px
     }
 
+    .trainer {
+      margin-top: 16px;
+      border-top: 1px solid rgba(50, 234, 255, .18);
+      padding-top: 12px
+    }
+
+    .trainer summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid rgba(50, 234, 255, .38);
+      border-radius: 8px;
+      background: linear-gradient(110deg, rgba(50, 234, 255, .13), rgba(155, 92, 255, .12));
+      box-shadow: 0 0 14px rgba(50, 234, 255, .1);
+      color: #b7f9ff;
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      list-style: none;
+      transition: border-color .15s, box-shadow .15s, background .15s
+    }
+
+    .trainer summary::-webkit-details-marker {
+      display: none
+    }
+
+    .trainer summary::after {
+      content: "+";
+      color: var(--cyan);
+      font-size: 1.15rem;
+      line-height: 1
+    }
+
+    .trainer[open] summary::after {
+      content: "-"
+    }
+
+    .trainer summary:hover,
+    .trainer summary:focus-visible {
+      border-color: var(--cyan);
+      background: linear-gradient(110deg, rgba(50, 234, 255, .2), rgba(155, 92, 255, .18));
+      box-shadow: 0 0 18px rgba(50, 234, 255, .2);
+      outline: none
+    }
+
+    .trainer-summary-note {
+      margin-left: auto;
+      color: #9eb4d3;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: none
+    }
+
+    .trainer[open] summary {
+      margin-bottom: 14px
+    }
+
+    .trainer .check {
+      margin-top: 0;
+      margin-bottom: 12px
+    }
+
+    .trainer-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .trainer-fields input {
+      max-width: 100%
+    }
+
+    .trainer-progress {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 14px
+    }
+
+    .trainer-progress[hidden] {
+      display: none
+    }
+
+    .trainer-progress progress {
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid #28405f;
+      border-radius: 999px;
+      background: #080e20
+    }
+
+    .trainer-progress progress::-webkit-progress-bar {
+      border-radius: 999px;
+      background: #080e20
+    }
+
+    .trainer-progress progress::-webkit-progress-value {
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 12px rgba(50, 234, 255, .55);
+      transition: width .2s ease
+    }
+
+    .trainer-progress progress::-moz-progress-bar {
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 12px rgba(50, 234, 255, .55)
+    }
+
+    .trainer-progress span {
+      min-width: 62px;
+      color: #b7c9e2;
+      font-size: .75rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap
+    }
+
     footer {
       text-align: center;
       color: #617b9e;
@@ -411,6 +536,10 @@
 
       .panel {
         padding: 19px
+      }
+
+      .trainer-summary-note {
+        font-size: .62rem
       }
 
       .readout {
@@ -449,6 +578,30 @@
       </div>
       <div class="controls"><button class="primary" id="start">Start</button><button id="tap">Tap tempo</button><button
           id="reset">Reset accents</button></div>
+      <details class="trainer">
+        <summary><span>Speed trainer</span><span class="trainer-summary-note">Gradual tempo
+            increases</span></summary>
+        <label class="check"><input type="checkbox" id="trainerEnabled"> Increase tempo automatically</label>
+        <div class="trainer-fields">
+          <div class="field"><label for="trainerIncrement">Increase by</label>
+            <div class="bpm-line"><input id="trainerIncrement" type="number" min="1" max="20" value="2" disabled>
+              <span class="unit">BPM</span>
+            </div>
+          </div>
+          <div class="field"><label for="trainerBars">Every</label>
+            <div class="bpm-line"><input id="trainerBars" type="number" min="1" max="999" value="16" disabled>
+              <span class="unit">bars</span>
+            </div>
+          </div>
+        </div>
+        <div class="trainer-progress" id="trainerProgressWrap" hidden>
+          <progress id="trainerProgress" max="16" value="0"
+            aria-label="Bars completed toward next tempo increase"></progress>
+          <span id="trainerProgressLabel">0 / 16 bars</span>
+        </div>
+        <p class="hint" id="trainerStatus" aria-live="polite">Enable the trainer to increase tempo every set number of
+          bars.</p>
+      </details>
     </section>
     <section class="panel">
       <div class="readout"><strong>Bar accents</strong><span class="unit" id="barLabel">4 beats per bar</span></div>
@@ -541,11 +694,11 @@
       <p class="hint">The drone runs independently of the metronome, so you can sustain a tonal centre while practising
         scales and modes. Change the root or voicing while it plays.</p>
     </section>
-    <footer>Runs locally in your browser. No installation or internet connection required.</footer>
   </main>
   <script>
     const $ = id => document.getElementById(id);
     let audio, running = false, timer = null, nextTime = 0, beatIndex = 0, subIndex = 0, tapTimes = [];
+    let trainerBarsCompleted = 0, trainerBarStarted = false;
     let accents = [true, false, false, false];
     let droneNodes = [], dronePlaying = false;
     const bpm = $('bpm'), tempo = $('tempo'), numerator = $('numerator'), denominator = $('denominator'), subdivision = $('subdivision');
@@ -582,20 +735,55 @@
       if ($('visual').checked) { const delay = Math.max(0, (at - audio.currentTime) * 1000); setTimeout(() => { if (!running) return; $('pulse').classList.add('on'); setTimeout(() => $('pulse').classList.remove('on'), 75) }, delay) }
     }
     function scheduler() {
-      const beatDur = beatSeconds(), div = Math.max(1, Number(subdivision.value)), step = beatDur / div;
+      const div = Math.max(1, Number(subdivision.value));
       if (nextTime < audio.currentTime - .12) {
         beatIndex = 0;
         subIndex = 0;
+        trainerBarStarted = false;
         nextTime = audio.currentTime + .06;
       }
       while (nextTime < audio.currentTime + .12) {
+        if (beatIndex === 0 && subIndex === 0) {
+          if (trainerBarStarted) completeTrainerBar();
+          trainerBarStarted = true;
+        }
         click(nextTime, beatIndex, subIndex);
-        nextTime += step; subIndex++;
+        nextTime += beatSeconds() / div; subIndex++;
         if (subIndex >= div) { subIndex = 0; beatIndex = (beatIndex + 1) % beatCount() }
       }
     }
-    function start() { ensureAudio(); running = true; $('start').textContent = 'Stop'; beatIndex = 0; subIndex = 0; nextTime = audio.currentTime + .06; scheduler(); timer = setInterval(scheduler, 20) }
-    function stop() { running = false; clearInterval(timer); timer = null; $('start').textContent = 'Start'; $('pulse').classList.remove('on') }
+    function start() { ensureAudio(); running = true; $('start').textContent = 'Stop'; beatIndex = 0; subIndex = 0; trainerBarsCompleted = 0; trainerBarStarted = false; updateTrainerStatus(); nextTime = audio.currentTime + .06; scheduler(); timer = setInterval(scheduler, 20) }
+    function stop() { running = false; clearInterval(timer); timer = null; $('start').textContent = 'Start'; $('pulse').classList.remove('on'); updateTrainerStatus() }
+    function trainerInterval() { return Math.max(1, Math.min(999, Number($('trainerBars').value) || 16)) }
+    function updateTrainerStatus() {
+      const status = $('trainerStatus');
+      const interval = trainerInterval();
+      const progressWrap = $('trainerProgressWrap');
+      $('trainerProgress').max = interval;
+      $('trainerProgress').value = trainerBarsCompleted;
+      $('trainerProgressLabel').textContent = `${trainerBarsCompleted} / ${interval} bars`;
+      if (!$('trainerEnabled').checked) {
+        progressWrap.hidden = true;
+        status.textContent = 'Enable the trainer to increase tempo every set number of bars.';
+      } else if (Number(bpm.value) >= 300) {
+        progressWrap.hidden = true;
+        status.textContent = 'Maximum tempo reached (300 BPM).';
+      } else {
+        progressWrap.hidden = false;
+        status.textContent = `${running ? 'Trainer active' : 'Ready'}: tempo increases by ${$('trainerIncrement').value} BPM every ${interval} bars.`;
+      }
+    }
+    function completeTrainerBar() {
+      if (!$('trainerEnabled').checked) return;
+      trainerBarsCompleted++;
+      if (trainerBarsCompleted >= trainerInterval()) {
+        const increment = Math.max(1, Math.min(20, Number($('trainerIncrement').value) || 2));
+        bpm.value = Math.min(300, (Number(bpm.value) || 120) + increment);
+        syncTempo();
+        trainerBarsCompleted = 0;
+      }
+      updateTrainerStatus();
+    }
 
     const pitchClasses = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     function droneMidi() {
@@ -689,12 +877,30 @@
       running ? stop() : start();
     });
     function syncTempo() { let v = Math.max(20, Math.min(300, Number(bpm.value) || 120)); bpm.value = v; tempo.value = v }
-    bpm.addEventListener('change', () => { syncTempo() });
-    tempo.addEventListener('input', () => { bpm.value = tempo.value });
+    bpm.addEventListener('change', () => { syncTempo(); updateTrainerStatus() });
+    tempo.addEventListener('input', () => { bpm.value = tempo.value; updateTrainerStatus() });
+    $('trainerEnabled').addEventListener('change', () => {
+      $('trainerIncrement').disabled = !$('trainerEnabled').checked;
+      $('trainerBars').disabled = !$('trainerEnabled').checked;
+      trainerBarsCompleted = 0;
+      trainerBarStarted = false;
+      updateTrainerStatus();
+    });
+    ['trainerIncrement', 'trainerBars'].forEach(id => {
+      $(id).addEventListener('change', () => {
+        const input = $(id);
+        const fallback = id === 'trainerBars' ? 16 : 2;
+        const max = id === 'trainerBars' ? 999 : 20;
+        input.value = Math.max(1, Math.min(max, Number(input.value) || fallback));
+        trainerBarsCompleted = 0;
+        trainerBarStarted = false;
+        updateTrainerStatus();
+      });
+    });
     numerator.addEventListener('change', () => { numerator.value = beatCount(); buildBeats(); beatIndex %= beatCount() });
     subdivision.addEventListener('change', () => { subIndex = 0 });
     $('reset').addEventListener('click', () => { accents = Array.from({ length: beatCount() }, (_, i) => i === 0); buildBeats() });
-    $('tap').addEventListener('click', () => { const now = performance.now(); tapTimes.push(now); if (tapTimes.length > 5) tapTimes.shift(); if (tapTimes.length >= 2) { const intervals = tapTimes.slice(1).map((t, i) => t - tapTimes[i]); const avg = intervals.reduce((a, b) => a + b, 0) / intervals.length; bpm.value = Math.max(20, Math.min(300, Math.round(60000 / avg))); syncTempo() } });
+    $('tap').addEventListener('click', () => { const now = performance.now(); tapTimes.push(now); if (tapTimes.length > 5) tapTimes.shift(); if (tapTimes.length >= 2) { const intervals = tapTimes.slice(1).map((t, i) => t - tapTimes[i]); const avg = intervals.reduce((a, b) => a + b, 0) / intervals.length; bpm.value = Math.max(20, Math.min(300, Math.round(60000 / avg))); syncTempo(); updateTrainerStatus() } });
     buildBeats();
     $('animateGrid').addEventListener('change', event => { document.body.classList.toggle('grid-animated', event.target.checked) });
   </script>

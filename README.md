@@ -15,6 +15,7 @@ Open [`index.html`](./index.html) in a modern browser and press **Start** or **S
 ## Features
 
 - Tempo from 20–300 BPM, with tap tempo
+- Optional speed trainer that raises tempo by a chosen amount after a chosen number of bars
 - Configurable time signature, beat accents, and subdivisions
 - Selectable metronome click sounds and visual beat indicator
 - Sustained note and chord drones with selectable root, octave, voicing, tone, and volume
